@@ -19,7 +19,7 @@
 
     use constants_m, only : rkind
     use diagnostics_m, only : message
-    use equilibrium_m, only : eq_point
+    use equilibrium_m, only : eq_point, write_eq_point
 !    use suscep_m, only :  dielectric_cold
     use suscep_m, only :  RLSDP_cold
 
@@ -38,7 +38,6 @@
        complex(KIND=rkind) :: sqrt_d
        real, parameter :: two = 2.0_rkind, four = 4.0_rkind
 
-
 ! !      Calculate cold plasma dielectric tensor.
 !        call dielectric_cold(eq, eps)
 !
@@ -51,6 +50,7 @@
 !        c = real(( eps(1,1)**2+eps(1,2)**2 - two*eps(1,1)*n3**2 &
 !           & + n3**4 ) *  eps(3,3), KIND=rkind)
        call RLSDP_cold(eq, S ,D , P, R, L)
+!   write(*,*) 'R = ', R, ' S = ', S, ' D = ', D, 'P = ', P, ' R = ', R, ' L = ', L
 
 !      Coefficients for A(n3)*(n1sq)^2 + B(n3)*n1sq + C(n3) = 0.
        a = S

@@ -128,6 +128,8 @@ contains
           ! Solve for n-perp squared
           call solve_cold_n1sq_vs_n3(eq, n3, nperp_sq)
           n1 = real(k_sign, kind=rkind) * sqrt(nperp_sq(i_mode)-n2**2)
+!  write(*,*) 'dispersion_model = ',dispersion_model, 'k_sign = ', k_sign
+!  write(*,*) 'wave_mode = ', wave_mode,' n2 = ',n2, ' n3 = ', n3, ' n1 = ', n1
 
 ! N.B. Temporary hack (7-16-2026) !!! Use cold dispersion for general
        case ('general')

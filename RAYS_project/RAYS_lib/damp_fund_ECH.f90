@@ -33,6 +33,8 @@
     REAL(KIND=rkind)  :: DDNX2, DDNZ, DNparallel(3), DNperp2(3), DDN(3)
 
     COMPLEX(KIND=rkind) :: D_WARM, DELTA
+
+    REAL(KIND=rkind)  :: D_WARM_test
 !_________________________________________________________________________________________
 
     ksi(0:nspec) = 0.
@@ -67,7 +69,7 @@
 !      Z function.
 
     xi = (omgrf+eq%omgc(0))/(k3*vth)
-
+!  write(*,*) 'kvec = ', kvec, 'xi = ', xi, 'k3 = ', k3
 ! Check if arg too large to produce damping
     if (abs(xi)> 5.) return
 !    zf = zfun0(cmplx(xi,kind=rkind), real(k3,kind=rkind))
@@ -88,6 +90,12 @@
    &        ( LAMBDA1 + LAMBDA2 + R1S/2./R3/BETAE*VT*xi*LAMBDA5 ) *         &
    &        (xi+1./zf)
 
+
+    D_WARM_test = -(1.-B1)*R3*VT*                                &
+   &        ( LAMBDA1 + LAMBDA2 + R1S/2./R3/BETAE*VT*xi*LAMBDA5 )
+
+ write(*,*) ' '
+ write(*,*) 'eq%bmag = ', eq%bmag, '  xi = ', xi, '  zf = ', zf, ' D_WARM_test = ', D_WARM_test
 ! Get cold plasma terms
 
     A = 1.- P - BETAE
@@ -116,6 +124,7 @@
 ! calculate correction to refractive index
 
     DELTA = - D_WARM / dot_product(DDN, vg_unit)
+ write(*,*) 'DDN = ', DDN, '  D_WARM = ', D_WARM, '  Im(DELTA) = ', DELTA%im
 
     ksi(0) = k0 * aimag(DELTA)
     ksi(1:nspec) = 0.

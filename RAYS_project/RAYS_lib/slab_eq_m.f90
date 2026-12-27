@@ -247,6 +247,7 @@ contains
 !         Linear centered at x0: Specify bz0 => Bz(x0) & slope => dBzdx
           bvec(3) = bz0 + dBzdx*(x - x0)
           gradbtensor(1,3) = dBzdx
+!   write(*,*) 'bz0 = ', bz0, ' dBzdx = ', dBzdx, ' x = ', x, 'x0 = ', x0
 
        case default
           write(0,*) 'SLAB: invalid bz_prof_model = ', bz_prof_model
